@@ -56,6 +56,7 @@ class Instrument
         // Primitives are returned by value because they are tiny and fast to copy.
         int getYearBuilt() const;
         int getCost() const;
+        virtual string getType() const = 0;
 
         // ==========================================================
         // Utility Methods

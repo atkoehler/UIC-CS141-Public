@@ -24,4 +24,9 @@ class Violin : public Instrument
             cout << name << " (Violin): Resonating bright melodies from its "
                  << woodType << " body...\n";
         }
+
+        string getType() const override 
+        { 
+            return "Violin"; 
+        }
 };

@@ -108,12 +108,14 @@ bool Instrument::operator==(const Instrument& other) const
            cost == other.cost;
 }
 
-std::strong_ordering Instrument::operator<=>(const Instrument& other) const 
+std::strong_ordering Instrument::operator<=>(const Instrument& other) const
 {
-    // std::tie groups the members into a tuple and compares 
-    //  them lexicographically. It checks name first; if they tie, 
-    //  it checks manufacturer, and so on.
-    return std::tie(name, manufacturer, yearBuilt, cost) <=> 
+    if (auto cmp = getType() <=> other.getType(); cmp != 0)
+    {
+        return cmp;
+    }
+
+    return std::tie(name, manufacturer, yearBuilt, cost) <=>
         std::tie(other.name, other.manufacturer, other.yearBuilt, other.cost);
 }
 

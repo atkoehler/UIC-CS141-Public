@@ -21,4 +21,9 @@ class Trumpet : public Instrument
         {
             cout << name << " (Trumpet): Buzzing the mouthpiece of the " << finish << " trumpet...\n";
         }
+
+        string getType() const override 
+        { 
+            return "Trumpet"; 
+        }
 };

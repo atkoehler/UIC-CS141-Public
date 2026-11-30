@@ -24,4 +24,9 @@ class Flute : public Instrument
             cout << name << " (Flute): Blowing crisp notes across the "
                  << metalType << " embouchure hole...\n";
         }
+
+        string getType() const override 
+        { 
+            return "Flute"; 
+        }
 };

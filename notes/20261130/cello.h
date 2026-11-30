@@ -24,5 +24,10 @@ class Cello : public Instrument
             // 'name' is accessible because it was made protected in instrument.h
             cout << name << " (Cello): Drawing the " << bowType << " bow across the strings...\n";
         }
+
+        string getType() const override 
+        { 
+            return "Cello"; 
+        }
 };
 

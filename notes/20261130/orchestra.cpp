@@ -6,7 +6,7 @@
 using namespace std;
 
 // Constructor
-Orchestra::Orchestra() : head(nullptr), tail(nullptr) {}
+Orchestra::Orchestra() : head(nullptr), tail(nullptr), chairs(0) {}
 
 // Destructor
 Orchestra::~Orchestra() 
@@ -241,3 +241,28 @@ unique_ptr<ChairNode> Orchestra::extractMinimum()
 }
 
 
+void Orchestra::sortChairs()
+{
+    if (size() <= 1)
+    {
+        return;
+    }
+
+    Orchestra sortedList;
+
+    // Pull the smallest chair from this list and append its instrument to sortedList
+    while (size() > 0)
+    {
+        unique_ptr<ChairNode> minNode = extractMinimum();
+        sortedList.addBack(std::move(minNode->instrument));
+    }
+
+    // Transfer ownership of the sorted list back into this Orchestra
+    head = std::move(sortedList.head);
+    tail = sortedList.tail;
+    chairs = sortedList.chairs;
+
+    // Reset the temporary Orchestra's remaining members before it goes out of scope
+    sortedList.tail = nullptr;
+    sortedList.chairs = 0;
+}

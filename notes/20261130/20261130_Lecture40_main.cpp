@@ -43,24 +43,40 @@ void Activity()
     auditionInstrument(soloFlute);
     cout << endl;
 
-    // 2. Polymorphic Container: Storing derived types as unique_ptr<Instrument>
+    // 2. Polymorphic Container: Multiple instances of the same derived types
     Orchestra symphony;
 
+    symphony.addBack(make_unique<Violin>("Second Violin", "Yamaha", 2019, 2500, "Spruce"));
     symphony.addBack(make_unique<Cello>("Principal Cello", "Montagnana", 1739, 450000, "Pernambuco"));
-    symphony.addBack(make_unique<Trumpet>("Lead Trumpet", "Bach", 2018, 3800, "Silver-Plated"));
+    symphony.addBack(make_unique<Trumpet>("Second Trumpet", "Yamaha", 2021, 2900, "Gold Lacquer"));
     symphony.addBack(make_unique<Timpani>("Bass Kettle", "Adams", 2020, 6200, 32));
+    symphony.addBack(make_unique<Flute>("Principal Flute", "Muramatsu", 2023, 9500, "14k Gold"));
+    symphony.addBack(make_unique<Cello>("Assistant Cello", "Eastman", 2022, 4200, "Carbon Fiber"));
+    symphony.addBack(make_unique<Trumpet>("Lead Trumpet", "Bach", 2018, 3800, "Silver-Plated"));
 
-    // Add a Violin to the front and a Flute after index 1
+    // Add a Violin to the front and another Flute in the middle
     symphony.addFront(make_unique<Violin>("Concertmaster Violin", "Guarneri", 1741, 12000000, "Maple"));
-    symphony.addAfter(make_unique<Flute>("Principal Flute", "Muramatsu", 2023, 9500, "14k Gold"), 1);
+    symphony.addAfter(make_unique<Flute>("Alto Flute", "Powell", 2020, 6800, "Sterling Silver"), 2);
+    symphony.addAfter(make_unique<Violin>("First Violin", "Stradivari", 1716, 11000000, "Spruce"), 4);
 
     cout << "Total chairs on stage: " << symphony.size() << endl << endl;
 
-    // 3. Inherited behavior (printInfo) called uniformly on all derived objects
+    // 3. Unsorted stage
+    cout << "--- Before Sorting ---" << endl;
     symphony.printChairs();
     cout << endl;
 
-    // 4. Runtime Polymorphism: playConcert() invokes each derived class's play()
+    symphony.playConcert();
+
+    cout << endl << endl;
+    // 4. Sort by instrument type, then by name
+    symphony.sortChairs();
+
+    cout << "--- After Sorting (By Type, Then Name) ---" << endl;
+    symphony.printChairs();
+    cout << endl;
+
+    // 5. Runtime Polymorphism: playConcert() invokes each derived class's play()
     symphony.playConcert();
 }
 

@@ -44,6 +44,7 @@ class Orchestra
         void addBack(unique_ptr<Instrument> inst);
         void addFront(unique_ptr<Instrument> inst);
         void addAfter(unique_ptr<Instrument> inst, size_t location);
+        void sortChairs();
 
     // Helper Functions
     private:

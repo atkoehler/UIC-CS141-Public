@@ -24,4 +24,9 @@ class Timpani : public Instrument
             cout << name << " (Timpani): Striking the " << bowlDiameter
                  << "-inch kettle drum with felt mallets...\n";
         }
+
+        string getType() const override 
+        { 
+            return "Timpani"; 
+        }
 };
